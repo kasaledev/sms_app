@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Send SMS to {{ contact.name }}</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    {{ form.message.label }}<br>
+    {{ form.message(size=50) }}<br><br>
+    {{ form.submit }}
+</form>
+<a href="{{ url_for('contacts.list_contacts') }}">Back to contacts</a>
+{% endblock %}

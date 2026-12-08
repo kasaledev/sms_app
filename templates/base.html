@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SMS App</title>
+</head>
+<body>
+        <nav>
+            <a href="{{ url_for('contacts.list_contacts') }}">Contacts</a>
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </nav>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul>
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </body>
+    
+</body>
+</html>

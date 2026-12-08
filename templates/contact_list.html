@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Contacts</h2>
+<ul>
+    {% for contact in contacts %}
+    <li>
+        {{ contact.name }} - {{ contact.phone_number }}
+        <a href="{{ url_for('contacts.send_sms_to_contact', contact_id=contact.id) }}">Send SMS</a>
+    </li>
+    {% endfor %}
+</ul>
+<a href="{{ url_for('contacts.add_contact') }}">Add Contact</a>
+{% endblock %}
